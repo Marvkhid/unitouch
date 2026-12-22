@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colour: elegant luxury pink, kept out of saturated territory */
+  --color-ivory: #fbf7f3;
+  --color-blush: #f4dee2;
+  --color-blush-deep: #e9c3cb;
+  --color-rose-gold: #c2897a;
+  --color-rose-gold-dark: #a66f61;
+  --color-champagne: #e9d9c2;
+  --color-burgundy: #4e1c28;
+  --color-ink: #2b2420;
+  --color-ink-soft: #5c4f47;
+
+  /* Type */
+  --font-display: var(--font-bodoni-moda);
+  --font-sans: var(--font-manrope);
+
+  /* Radii — one considered scale, not one value reused everywhere */
+  --radius-panel: 1.75rem;
+  --radius-pill: 999px;
+  --radius-tile: 0.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Floating glass navigation */
+  .glass-nav {
+    background-color: rgba(255, 255, 255, 0.58);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 8px 30px -12px rgba(78, 28, 40, 0.18);
+  }
+
+  .hairline {
+    border-color: rgba(43, 36, 32, 0.1);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Drizzle canvas sits behind content, never intercepts input */
+.drizzle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
