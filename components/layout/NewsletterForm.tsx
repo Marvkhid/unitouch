@@ -1,45 +1,51 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { ArrowRight, Check } from "lucide-react";
 
+/** Front-end only signup placeholder. Nothing is sent until a real provider is connected. */
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [done, setDone] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!email) return;
-    // No email provider is wired up yet — wire this to one (e.g. Mailchimp,
-    // Resend) before launch. For now this just confirms the input locally.
-    setSubmitted(true);
-  }
-
-  if (submitted) {
-    return (
-      <p className="text-sm text-ivory/80">
-        Thank you — we&apos;ll be in touch.
-      </p>
-    );
-  }
+  const onSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!email.trim()) return;
+    setDone(true);
+    setEmail("");
+  };
 
   return (
-    <form onSubmit={handleSubmit} className="flex items-center gap-2">
-      <input
-        type="email"
-        required
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="Your email address"
-        className="w-full rounded-pill border border-ivory/25 bg-transparent px-4 py-2.5 text-sm text-ivory placeholder:text-ivory/50 focus:border-ivory/60 focus:outline-none"
-      />
-      <button
-        type="submit"
-        aria-label="Subscribe"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ivory/10 text-ivory transition-colors hover:bg-ivory/20"
-      >
-        <ArrowRight size={16} />
-      </button>
+    <form onSubmit={onSubmit} className="mt-2">
+      <label htmlFor="newsletter-email" className="sr-only">
+        Email address
+      </label>
+      <div className="flex items-center gap-2 rounded-pill border border-cream/20 bg-cream/5 p-1.5 pl-4">
+        <input
+          id="newsletter-email"
+          type="email"
+          required
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+            setDone(false);
+          }}
+          placeholder="Your email address"
+          className="min-w-0 flex-1 bg-transparent text-sm text-cream placeholder:text-cream/40 focus:outline-none"
+        />
+        <button
+          type="submit"
+          aria-label="Join the list"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-fuchsia to-rose text-white transition-transform hover:scale-105"
+        >
+          {done ? <Check size={16} /> : <ArrowRight size={16} />}
+        </button>
+      </div>
+      <p className="mt-2 text-[0.7rem] leading-relaxed text-cream/45">
+        {done
+          ? "Thank you. This demo form does not send yet — connect your email tool to go live."
+          : "Occasional beauty tips and offers. This form is a placeholder and does not send yet."}
+      </p>
     </form>
   );
 }

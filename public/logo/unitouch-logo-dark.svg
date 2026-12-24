@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 72" role="img" aria-label="UNITOUCH">
+  <defs>
+    <linearGradient id="utd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b0d24"/>
+      <stop offset="0.55" stop-color="#7d1548"/>
+      <stop offset="1" stop-color="#c2185b"/>
+    </linearGradient>
+    <linearGradient id="utd-mark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6ef"/>
+      <stop offset="1" stop-color="#f6d9c4"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4 6) scale(0.62)">
+    <rect width="96" height="96" rx="24" fill="url(#utd-bg)"/>
+    <path d="M29 26 V53 C29 65.5 37.2 72.5 45 72.5 C52.8 72.5 61 65.5 61 53 V26" fill="none" stroke="url(#utd-mark)" stroke-width="8.5" stroke-linecap="round"/>
+    <path d="M76 13 C77 19.2 79.4 21.6 85.6 22.6 C79.4 23.6 77 26 76 32.2 C75 26 72.6 23.6 66.4 22.6 C72.6 21.6 75 19.2 76 13 Z" fill="#efbb62"/>
+  </g>
+  <text x="74" y="43" font-family="Italiana, 'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="35" letter-spacing="7" fill="#3b0d24">UNITOUCH</text>
+  <text x="75" y="62" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="9.5" letter-spacing="4.6" fill="#a23662">BEAUTY IS AN EXPERIENCE</text>
+</svg>

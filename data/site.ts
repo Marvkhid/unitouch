@@ -3,21 +3,22 @@
 
 export const site = {
   name: "UNITOUCH",
-  tagline: "Beauty, wellness & self-care, redefined",
+  tagline: "Beauty is an experience. Make it yours.",
   description:
-    "UNITOUCH is a beauty, spa, wellness and personal care destination offering professional treatments, grooming and premium beauty essentials under one roof.",
+    "UNITOUCH is a beauty, spa, wellness and personal-care destination in Ikeja, Lagos. Book spa treatments, nails, lashes, makeup, gele and skincare, or shop curated beauty and grooming essentials.",
 
-  // TODO: replace with the real registered address
+  // TODO: replace with the real registered street address
   address: {
     line1: "[Street address — to be supplied]",
-    line2: "[City, State]",
+    line2: "Ikeja, Lagos",
     country: "Nigeria",
   },
 
   // TODO: replace with the real business line
-  phone: "+234 000 000 0000",
+  phone: "+234 800 000 0000",
+  phoneHref: "tel:+2348000000000",
   // TODO: replace with the real WhatsApp business number, digits only, country code first
-  whatsapp: "2340000000000",
+  whatsapp: "2348000000000",
   // TODO: replace with the real business inbox
   email: "hello@unitouch.example",
 
@@ -34,8 +35,10 @@ export const site = {
     facebook: "https://facebook.com/unitouch",
   },
 
-  // TODO: replace with a verified embeddable Google Maps link once the address is confirmed
+  // TODO: replace with a verified embeddable Google Maps link once the street address is confirmed
   mapsEmbedUrl: "",
+  mapsSearchUrl:
+    "https://www.google.com/maps/search/?api=1&query=Ikeja%2C%20Lagos%2C%20Nigeria",
 } as const;
 
 export type SiteConfig = typeof site;

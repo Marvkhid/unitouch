@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { formatNaira } from "@/lib/format";
 
 /**
  * Builds a wa.me link carrying a pre-filled message, so a booking or an
@@ -19,7 +20,7 @@ export function buildBookingMessage(input: {
   notes?: string;
 }) {
   const lines = [
-    `Hi UNITOUCH, I'd like to book an appointment.`,
+    `Hi UNITOUCH, I'd like to book an experience.`,
     ``,
     `Service: ${input.service}`,
     input.date ? `Preferred date: ${input.date}` : null,
@@ -33,14 +34,27 @@ export function buildBookingMessage(input: {
   return lines.join("\n");
 }
 
-export function buildOrderMessage(items: { name: string; quantity: number; price?: string }[]) {
+export type OrderLine = {
+  name: string;
+  quantity: number;
+  price: number;
+  size?: string;
+};
+
+export function buildOrderMessage(items: OrderLine[], total?: number) {
   const lines = [
     `Hi UNITOUCH, I'd like to order the following:`,
     ``,
     ...items.map(
-      (item) => `• ${item.name} × ${item.quantity}${item.price ? ` — ${item.price}` : ""}`
+      (item) =>
+        `• ${item.name}${item.size ? ` (${item.size})` : ""} × ${item.quantity} — ${formatNaira(
+          item.price * item.quantity
+        )}`
     ),
-  ];
+    ``,
+    typeof total === "number" ? `Estimated total: ${formatNaira(total)}` : null,
+    `Please confirm availability, delivery and payment.`,
+  ].filter(Boolean);
 
   return lines.join("\n");
 }

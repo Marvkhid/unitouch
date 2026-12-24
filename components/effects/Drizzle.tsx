@@ -8,6 +8,7 @@ type Drop = {
   length: number;
   speed: number;
   opacity: number;
+  hue: "rose" | "gold" | "cream";
 };
 
 export function Drizzle({ density = 55 }: { density?: number }) {
@@ -29,12 +30,20 @@ export function Drizzle({ density = 55 }: { density?: number }) {
     let drops: Drop[] = [];
     let animationFrame: number;
 
+    const hues: Drop["hue"][] = ["rose", "rose", "gold", "cream"];
+    const strokes: Record<Drop["hue"], string> = {
+      rose: "rgba(255, 150, 190, 0.9)",
+      gold: "rgba(240, 207, 155, 0.9)",
+      cream: "rgba(255, 244, 236, 0.85)",
+    };
+
     const makeDrop = (): Drop => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      length: 8 + Math.random() * 14,
-      speed: 0.6 + Math.random() * 0.9,
-      opacity: 0.06 + Math.random() * 0.1,
+      length: 8 + Math.random() * 16,
+      speed: 0.5 + Math.random() * 0.9,
+      opacity: 0.1 + Math.random() * 0.16,
+      hue: hues[Math.floor(Math.random() * hues.length)],
     });
 
     const resize = () => {
@@ -48,11 +57,12 @@ export function Drizzle({ density = 55 }: { density?: number }) {
 
     const tick = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.strokeStyle = "rgba(194, 137, 122, 0.5)";
       ctx.lineWidth = 1;
+      ctx.lineCap = "round";
 
       for (const drop of drops) {
         ctx.globalAlpha = drop.opacity;
+        ctx.strokeStyle = strokes[drop.hue];
         ctx.beginPath();
         ctx.moveTo(drop.x, drop.y);
         ctx.lineTo(drop.x, drop.y + drop.length);
@@ -78,11 +88,5 @@ export function Drizzle({ density = 55 }: { density?: number }) {
     };
   }, [density]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className="drizzle-layer"
-      aria-hidden="true"
-    />
-  );
+  return <canvas ref={canvasRef} className="drizzle-layer" aria-hidden="true" />;
 }
