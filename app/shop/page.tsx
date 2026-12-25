@@ -26,9 +26,9 @@ export default function ShopPage() {
           </>
         }
         description="Hair and grooming tools, skincare, lip colour and nail equipment — a tight, useful range we would happily use ourselves. Add items to your bag, then send your order on WhatsApp."
-        image="/images/gal-products.jpg"
-        imageAlt="Flat lay of skincare and makeup products on soft blush fabric"
-        imageClassName="object-[50%_45%]"
+        image="/images/hero-shop.jpg"
+        imageAlt="Beauty products arranged on blush silk and plum velvet with gold accents"
+        imageClassName="object-[62%_50%]"
       />
 
       <section className="relative bg-cream py-16 sm:py-20">

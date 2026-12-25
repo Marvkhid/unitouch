@@ -25,9 +25,9 @@ export default function ServicesPage() {
           </>
         }
         description="Each experience below explains what it involves, how a session runs, what to expect, your options and how to care for the result afterwards. Open the full details on any section, then book the one that suits you."
-        image="/images/spa-lounge.jpg"
-        imageAlt="Warm UNITOUCH lounge with arched mirrors and soft chairs"
-        imageClassName="object-[50%_55%]"
+        image="/images/hero-services.jpg"
+        imageAlt="Warm spa treatment room with candles, rolled towels and arched plaster alcoves"
+        imageClassName="object-[65%_55%]"
       />
 
       {/* One wrapper so the jump nav stays sticky across all 12 sections */}

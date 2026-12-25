@@ -26,9 +26,9 @@ export default function ContactPage() {
           </>
         }
         description="Tell us the experience you want, and the date and time that suit you. We confirm every booking personally on WhatsApp or by phone."
-        image="/images/svc-gele.jpg"
-        imageAlt="Nigerian woman wearing a magenta gele and matching outfit"
-        imageClassName="object-[50%_22%]"
+        image="/images/hero-contact.jpg"
+        imageAlt="UNITOUCH reception desk with orchids, brass bell and a lit arched mirror"
+        imageClassName="object-[68%_50%]"
       />
 
       <section className="relative bg-cream py-16 sm:py-24">

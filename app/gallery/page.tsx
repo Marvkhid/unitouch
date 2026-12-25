@@ -20,9 +20,9 @@ export default function GalleryPage() {
           </>
         }
         description="A selection of finished looks, quiet corners and treatments in progress. Filter by category, then tap any image to view it larger."
-        image="/images/gal-glam.jpg"
-        imageAlt="Portrait of a woman with luminous glam makeup"
-        imageClassName="object-[50%_25%]"
+        image="/images/hero-gallery.jpg"
+        imageAlt="Portrait of a woman with glowing skin, glam makeup and a satin plum robe"
+        imageClassName="object-[70%_25%]"
       />
 
       <section className="bg-cream py-16 sm:py-20">

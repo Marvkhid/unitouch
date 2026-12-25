@@ -21,9 +21,9 @@ export default function AboutPage() {
           </>
         }
         description="A beauty and self-care destination in Ikeja, Lagos, bringing spa, salon, makeup, nails, lashes, skincare and everyday essentials together in one calm place."
-        image="/images/svc-facial.jpg"
-        imageAlt="Client relaxing during a facial treatment"
-        imageClassName="object-[50%_35%]"
+        image="/images/hero-about.jpg"
+        imageAlt="Beauty consultant welcoming a client at a bright UNITOUCH reception counter"
+        imageClassName="object-[68%_40%]"
       />
       <OurStory />
       <Commitments />
